@@ -16,32 +16,20 @@ package org.havenask.engine.rpc;
 
 import suez.service.proto.ErrorCode;
 
-public class WriteResponse {
+public class WriteResponse extends ArpcResponse {
     private final long checkpoint;
-    private final ErrorCode errorCode;
-    private final String errorMessage;
 
     public WriteResponse(long checkpoint) {
+        super(null, "");
         this.checkpoint = checkpoint;
-        this.errorCode = null;
-        this.errorMessage = "";
     }
 
     public WriteResponse(ErrorCode errorCode, String errorMessage) {
+        super(errorCode, errorMessage);
         this.checkpoint = -1L;
-        this.errorCode = errorCode;
-        this.errorMessage = errorMessage;
     }
 
     public long getCheckpoint() {
         return checkpoint;
-    }
-
-    public ErrorCode getErrorCode() {
-        return errorCode;
-    }
-
-    public String getErrorMessage() {
-        return errorMessage;
     }
 }
